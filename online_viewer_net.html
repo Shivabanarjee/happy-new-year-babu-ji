@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Madam Ji ❤️</title>
+
+<style>
+:root {
+  --pink:#ff4f91;
+  --red:#b5124b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#fff2f7;
+  text-align:center;
+  background:radial-gradient(circle at top,#69213f,#190813 70%);
+  min-height:100vh;
+}
+header {padding:25px 12px}
+h1 {
+  color:#ffd6e5;
+  text-shadow:0 0 18px var(--pink);
+  font-size:clamp(30px,7vw,55px);
+}
+h2 {color:#ffc3d8}
+main {max-width:850px;margin:auto;padding:12px}
+.panel {
+  background:#351326e8;
+  border:1px solid #ff8bb7;
+  border-radius:22px;
+  padding:24px;
+  margin:18px auto;
+  box-shadow:0 12px 35px #0005;
+}
+.page {display:none}
+.page.active {display:block;animation:appear .6s}
+@keyframes appear {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:none}
+}
+button {
+  border:0;
+  border-radius:30px;
+  padding:12px 20px;
+  background:linear-gradient(120deg,var(--pink),var(--red));
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:7px;
+}
+#countdown {
+  font-size:clamp(23px,5vw,38px);
+  font-weight:bold;
+  margin:20px;
+}
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:10px;
+}
+.gallery img {
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  border-radius:13px;
+  border:2px solid #ff91b8;
+}
+#editToggle {
+  position:fixed;
+  right:12px;
+  bottom:12px;
+  z-index:20;
+  background:white;
+  color:#9b164a;
+}
+#musicBtn {
+  position:fixed;
+  left:12px;
+  bottom:12px;
+  z-index:20;
+}
+#editor {
+  display:none;
+  position:fixed;
+  z-index:30;
+  inset:0;
+  background:#10050df2;
+  overflow:auto;
+  padding:15px;
+}
+.editorBox {
+  max-width:750px;
+  margin:15px auto;
+  background:#321326;
+  border:1px solid #ff8bb7;
+  border-radius:18px;
+  padding:20px;
+  text-align:left;
+}
+.editorBox label {
+  display:block;
+  margin:13px 0 5px;
+  font-weight:bold;
+}
+.editorBox input,.editorBox textarea {
+  width:100%;
+  padding:11px;
+  border-radius:9px;
+  border:1px solid #d77b9d;
+  background:white;
+  color:#24101a;
+  font-size:15px;
+}
+.editorBox textarea {min-height:75px}
+.heart {
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  animation:float 7s linear forwards;
+}
+@keyframes float {
+  to {transform:translateY(-110vh);opacity:0}
+}
+.small {font-size:12px;color:#ffd1e1}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>✨ 🎆 ✨</div>
+  <h1 id="siteTitle">Happy New Year 2027</h1>
+  <p id="subtitle">A little surprise made just for Madam Ji ❤️</p>
+</header>
+
+<main>
+
+<section class="page active panel" id="p0">
+  <h2 id="welcomeHeading">For Madam Ji 💗</h2>
+  <p id="welcomeText">Ek chhota sa surprise… bas tumhare liye.</p>
+  <div id="countdown">Loading...</div>
+  <button onclick="nextPage(1)">Open Your Surprise 💌</button>
+</section>
+
+<section class="page panel" id="p1">
+  <h2 id="letterHeading">A little message for you</h2>
+  <p id="letterText">Naya saal tumhare liye khushiyan, sukoon aur dher saari achhi memories lekar aaye. Tumhari smile hamesha bani rahe. ❤️</p>
+  <button onclick="nextPage(2)">Next Surprise ✨</button>
+</section>
+
+<section class="page panel" id="p2">
+  <h2 id="galleryHeading">Our Memories 📸</h2>
+  <p id="galleryText">Our favourite memories.</p>
+  <div class="gallery" id="gallery"></div>
+  <button onclick="nextPage(3)">Aage Chalo 💗</button>
+</section>
+
+<section class="page panel" id="p3">
+  <h2 id="reasonsHeading">Little things to celebrate</h2>
+  <div id="reasonsList"></div>
+  <button onclick="nextPage(4)">One More ✨</button>
+</section>
+
+<section class="page panel" id="p4">
+  <h2 id="giftHeading">A tiny surprise 🎁</h2>
+  <div style="font-size:65px;cursor:pointer" onclick="revealGift()">🎁</div>
+  <p id="giftText">Gift kholne ke liye gift par tap karo.</p>
+  <button onclick="nextPage(5)">Continue 💞</button>
+</section>
+
+<section class="page panel" id="p5">
+  <h2 id="finalHeading">Happy New Year, Madam Ji! ❤️</h2>
+  <p id="finalText">May your year bring happiness, peace and beautiful memories. Keep shining!</p>
+  <div style="font-size:50px">🥰 💖 🎆</div>
+  <button onclick="nextPage(0)">Watch Again ↻</button>
+</section>
+
+</main>
+
+<button id="musicBtn" onclick="toggleMusic()">▶ Play Music</button>
+<button id="editToggle" onclick="openEditor()">⚙ Edit Website</button>
+<audio id="music" loop></audio>
+
+<div id="editor">
+<div class="editorBox">
+
+<h2>⚙ Website Editor</h2>
+<p class="small">Yahan se website ki settings change karo.</p>
+
+<label>Website Title</label>
+<input id="e_siteTitle">
+
+<label>Subtitle</label>
+<input id="e_subtitle">
+
+<label>Welcome Heading</label>
+<input id="e_welcomeHeading">
+
+<label>Welcome Message</label>
+<textarea id="e_welcomeText"></textarea>
+
+<label>Countdown Date</label>
+<input id="e_date" type="datetime-local">
+
+<label>Letter Heading</label>
+<input id="e_letterHeading">
+
+<label>Letter Message</label>
+<textarea id="e_letterText"></textarea>
+
+<label>Gallery Heading</label>
+<input id="e_galleryHeading">
+
+<label>Gallery Description</label>
+<textarea id="e_galleryText"></textarea>
+
+<label>Upload Photos (Maximum 20)</label>
+<input id="e_photos" type="file" accept="image/*" multiple>
+<p class="small" id="photoStatus"></p>
+
+<label>Reasons (one per line)</label>
+<textarea id="e_reasons"></textarea>
+
+<label>Gift Heading</label>
+<input id="e_giftHeading">
+
+<label>Gift Message</label>
+<textarea id="e_giftText"></textarea>
+
+<label>Final Heading</label>
+<input id="e_finalHeading">
+
+<label>Final Message</label>
+<textarea id="e_finalText"></textarea>
+
+<label>Pink Colour</label>
+<input id="e_pink" type="color">
+
+<label>Red Colour</label>
+<input id="e_red" type="color">
+
+<label>Upload Background Music</label>
+<input id="e_music" type="file" accept="audio/*">
+
+<div style="margin-top:20px">
+<button onclick="saveEdits()">Save Changes 💾</button>
+<button onclick="closeEditor()">Close</button>
+<button onclick="resetAll()">Reset</button>
+</div>
+
+<p class="small">Default passcode 2027. This is a basic local editor, not secure online authentication.</p>
+
+</div>
+</div>
+
+<script>
+const defaults = {
+siteTitle:"Happy New Year 2027",
+subtitle:"A little surprise made just for Madam Ji ❤️",
+welcomeHeading:"For Madam Ji 💗",
+welcomeText:"Ek chhota sa surprise… bas tumhare liye.",
+date:"2027-01-01T00:00",
+letterHeading:"A little message for you",
+letterText:"Naya saal tumhare liye khushiyan, sukoon aur dher saari achhi memories lekar aaye. Tumhari smile hamesha bani rahe. ❤️",
+galleryHeading:"Our Memories 📸",
+galleryText:"Our favourite memories.",
+reasons:["Tumhari hasi","Tumhara cheerful andaaz","Tumhari kindness","Tumhare saath achhi memories","Tumhara apna-pan"],
+giftHeading:"A tiny surprise 🎁",
+giftText:"Tumhare liye ek warm wish: hamesha khush raho aur apne dreams poore karo. 💗",
+finalHeading:"Happy New Year, Madam Ji! ❤️",
+finalText:"May your year bring happiness, peace and beautiful memories. Keep shining!",
+pink:"#ff4f91",
+red:"#b5124b"
+};
+
+let data={...defaults};
+const $=id=>document.getElementById(id);
+
+function escapeHTML(s) {
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+// IndexedDB
+let dbPromise;
+
+function openDB() {
+ if(dbPromise) return dbPromise;
+
+ dbPromise=new Promise((resolve,reject)=>{
+  if(!window.indexedDB) {
+   reject(new Error("IndexedDB not supported"));
+   return;
+  }
+
+  const req=indexedDB.open("MadamJiMediaDB",1);
+
+  req.onupgradeneeded=()=>{
+   if(!req.result.objectStoreNames.contains("media")) {
+    req.result.createObjectStore("media");
+   }
+  };
+
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+
+ return dbPromise;
+}
+
+async function putMedia(key,blob) {
+ const db=await openDB();
+
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("media","readwrite");
+  tx.objectStore("media").put(blob,key);
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error);
+ });
+}
+
+async function getMedia(key) {
+ const db=await openDB();
+
+ return new Promise((resolve,reject)=>{
+  const req=db.transaction("media","readonly")
+  .objectStore("media").get(key);
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+
+async function deleteMedia(key) {
+ const db=await openDB();
+
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("media","readwrite");
+  tx.objectStore("media").delete(key);
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+ });
+}
+
+// Gallery
+let imageURLs=[];
+
+async function renderGallery() {
+ const box=$("gallery");
+ box.innerHTML="";
+
+ imageURLs.forEach(url=>URL.revokeObjectURL(url));
+ imageURLs=[];
+
+ try {
+  const photos=await Promise.all(
+   Array.from({length:20},(_,i)=>
+    getMedia("photo"+i).catch(()=>null)
+   )
+  );
+
+  photos.forEach(blob=>{
+   if(!blob) return;
+
+   const img=document.createElement("img");
+   const url=URL.createObjectURL(blob);
+   imageURLs.push(url);
+   img.src=url;
+   img.alt="Our Memory";
+   box.appendChild(img);
+  });
+ } catch(error) {
+  console.error(error);
+ }
+}
+
+function apply() {
+ const keys=[
+ "siteTitle","subtitle","welcomeHeading","welcomeText",
+ "letterHeading","letterText","galleryHeading","galleryText",
+ "giftHeading","finalHeading","finalText"
+ ];
+
+ keys.forEach(k=>$(k).textContent=data[k]||"");
+
+ $("reasonsList").innerHTML=(data.reasons||[])
+ .map(x=>"<p>💗 "+escapeHTML(x)+"</p>").join("");
+
+ document.documentElement.style.setProperty("--pink",data.pink);
+ document.documentElement.style.setProperty("--red",data.red);
+
+ renderGallery();
+ updateCountdown();
+}
+
+function load() {
+ try {
+  data={...defaults,...JSON.parse(
+   localStorage.getItem("madamJiSettings")||"{}"
+  )};
+ } catch(e) {
+  data={...defaults};
+ }
+
+ apply();
+}
+
+function nextPage(n) {
+ document.querySelectorAll(".page")
+ .forEach(p=>p.classList.remove("active"));
+
+ $("p"+n).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function revealGift() {
+ $("giftText").textContent=data.giftText;
+}
+
+function updateCountdown() {
+ const diff=new Date(data.date).getTime()-Date.now();
+
+ if(diff<=0) {
+  $("countdown").textContent="🎉 Happy New Year! 🎉";
+  return;
+ }
+
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff/3600000)%24;
+ const m=Math.floor(diff/60000)%60;
+ const s=Math.floor(diff/1000)%60;
+
+ $("countdown").textContent=`${d}d ${h}h ${m}m ${s}s`;
+}
+
+setInterval(updateCountdown,1000);
+
+function openEditor() {
+ const pass=prompt("Enter owner passcode");
+
+ if(pass!=="2027") {
+  alert("Incorrect passcode");
+  return;
+ }
+
+ const keys=[
+ "siteTitle","subtitle","welcomeHeading","welcomeText",
+ "letterHeading","letterText","galleryHeading","galleryText",
+ "giftHeading","giftText","finalHeading","finalText",
+ "date","pink","red"
+ ];
+
+ keys.forEach(k=>$("e_"+k).value=data[k]||"");
+ $("e_reasons").value=(data.reasons||[]).join("\n");
+ $("editor").style.display="block";
+}
+
+function closeEditor() {
+ $("editor").style.display="none";
+}
+
+$("e_photos").addEventListener("change",()=>{
+ const count=$("e_photos").files.length;
+ $("photoStatus").textContent=count+" photo(s) selected.";
+});
+
+async function saveEdits() {
+ try {
+  const keys=[
+   "siteTitle","subtitle","welcomeHeading","welcomeText",
+   "letterHeading","letterText","galleryHeading","galleryText",
+   "giftHeading","giftText","finalHeading","finalText",
+   "date","pink","red"
+  ];
+
+  keys.forEach(k=>data[k]=$("e_"+k).value);
+
+  data.reasons=$("e_reasons").value
+  .split("\n").map(x=>x.trim()).filter(Boolean);
+
+  localStorage.setItem("madamJiSettings",JSON.stringify(data));
+
+  const photos=[...$("e_photos").files].slice(0,20);
+
+  for(let i=0;i<photos.length;i++) {
+   await putMedia("photo"+i,photos[i]);
+  }
+
+  if(photos.length>0) {
+   for(let i=photos.length;i<20;i++) {
+    await deleteMedia("photo"+i);
+   }
+  }
+
+  const audioFile=$("e_music").files[0];
+
+  if(audioFile) {
+   await putMedia("music",audioFile);
+
+   const audio=$("music");
+   audio.pause();
+   audio.src=URL.createObjectURL(audioFile);
+   audio.load();
+
+   $("musicBtn").textContent="▶ Play Music";
+  }
+
+  await renderGallery();
+  apply();
+
+  $("e_photos").value="";
+  $("e_music").value="";
+  $("photoStatus").textContent="";
+
+  closeEditor();
+  alert("Changes saved successfully! ❤️");
+
+ } catch(error) {
+  console.error(error);
+  alert("Upload failed: "+error.message);
+ }
+}
+
+async function toggleMusic() {
+ const audio=$("music");
+
+ try {
+  if(!audio.getAttribute("src")) {
+   const blob=await getMedia("music");
+
+   if(!blob) {
+    alert("Edit Website mein music upload karo.");
+    return;
+   }
+
+   audio.src=URL.createObjectURL(blob);
+   audio.load();
+  }
+
+  if(audio.paused) {
+   await audio.play();
+  } else {
+   audio.pause();
+  }
+ } catch(error) {
+  console.error(error);
+  alert("Music play nahi ho raha. Dobara try karo.");
+ }
+}
+
+$("music").addEventListener("pause",()=>{
+ $("musicBtn").textContent="▶ Play Music";
+});
+
+$("music").addEventListener("play",()=>{
+ $("musicBtn").textContent="⏸ Pause Music";
+});
+
+async function resetAll() {
+ if(!confirm("Reset all settings and photos?")) return;
+
+ try {
+  localStorage.removeItem("madamJiSettings");
+
+  const db=await openDB();
+
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction("media","readwrite");
+   tx.objectStore("media").clear();
+   tx.oncomplete=resolve;
+   tx.onerror=()=>reject(tx.error);
+  });
+
+  $("music").pause();
+  $("music").removeAttribute("src");
+  $("music").load();
+
+  data={...defaults};
+  apply();
+  closeEditor();
+
+  alert("Website reset successfully!");
+ } catch(error) {
+  alert("Reset failed: "+error.message);
+ }
+}
+
+setInterval(()=>{
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.textContent=["💗","💖","💕","✨"][Math.floor(Math.random()*4)];
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(14+Math.random()*20)+"px";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),7000);
+},850);
+
+load();
+</script>
+
+</body>
+</html>
